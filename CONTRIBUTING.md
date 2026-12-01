@@ -92,6 +92,39 @@ To run the app and required packages in development mode, run the following comm
 yarn dev
 ```
 
+### Lint and format
+
+Use read-only lint for verification. Autofix is a separate, intentional step.
+
+```sh
+# Read-only (CI / verification): reports issues, does not rewrite files
+yarn lint
+
+# Autofix ESLint where packages expose lint:fix (for example desktop, teletype)
+yarn lint:fix
+
+# Rewrite formatting with Prettier (mutates files)
+yarn format
+```
+
+`yarn lint` must stay free of `--fix` so checks can fail without silently rewriting the tree.
+
+### Test
+
+Run package tests from the repo root:
+
+```sh
+yarn test
+```
+
+This runs every workspace `test` script through Turborepo (today: Vitest under `@deta/services`, and `cargo test` under `@deta/backend` / `@deta/backend-server`). Backend packages need a Rust toolchain. To target one workspace:
+
+```sh
+yarn workspace @deta/services test
+yarn workspace @deta/backend test
+yarn workspace @deta/backend-server test
+```
+
 ### Build
 
 To build all apps and packages, run the following command:
@@ -195,6 +228,8 @@ By making a contribution to this project, I certify that:
 Before submitting a pull request:
 
 - Make sure your code builds without errors
+- Run `yarn lint` (read-only) and fix reported issues; use `yarn lint:fix` / `yarn format` only when you intend to rewrite files
+- Run `yarn test` (or the relevant workspace test) when your change touches tested packages
 - Follow existing code style
 - Add tests if needed
 - Include a clear description of the change
