@@ -118,9 +118,11 @@
       "dependsOn": ["^lint"]
     },
     "lint:fix": {
+      "dependsOn": ["^lint:fix"],
       "cache": false
     },
     "test": {
+      "dependsOn": ["^build"],
       "cache": false
     },
     "desktop#dev": {
