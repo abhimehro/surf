@@ -117,6 +117,12 @@
     "lint": {
       "dependsOn": ["^lint"]
     },
+    "lint:fix": {
+      "cache": false
+    },
+    "test": {
+      "cache": false
+    },
     "desktop#dev": {
       "dependsOn": [
         "@deta/backend#build",
