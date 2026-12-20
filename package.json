@@ -21,6 +21,8 @@
     "build:tela": "yarn workspace @horizon/tela build",
     "build:dragcula": "yarn workspace @horizon/dragcula build",
     "lint": "turbo lint",
+    "lint:fix": "turbo run lint:fix",
+    "test": "turbo run test",
     "format": "prettier --ignore-path .gitignore --ignore-path .prettierignore --write \"**/*.{js,ts,tsx,yml,json,md}\"",
     "prepare": "husky",
     "postinstall": "patch-package"
